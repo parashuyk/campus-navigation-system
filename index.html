@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Navigation System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css">
+</head>
+
+<body class="home-page">
+
+    <nav class="navbar">
+        <h2>Campus Navigator</h2>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <header class="hero">
+        <h1>Explore Your Campus</h1>
+        <h3 id="welcomeStudent"></h3>
+        <p>Government Engineering College, Hassan</p>
+        <p>Find your destination easily with our campus navigation system.</p>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="route-card">
+            <h2>Find Your Direction</h2>
+            <p>Select your starting point and destination.</p>
+
+            <label>Starting Location</label>
+            <select id="start">
+                <option value="">Select Starting Location</option>
+                <option value="main">Main Gate</option>
+                <option value="library">Library</option>
+                <option value="cse">CSE Department</option>
+                <option value="hostel">Hostel</option>
+                <option value="principal">Principal Office</option>
+                <option value="auditorium">Auditorium</option>
+            </select>
+
+            <label>Destination</label>
+            <select id="end">
+                <option value="">Select Destination</option>
+                <option value="main">Main Gate</option>
+                <option value="library">Library</option>
+                <option value="cse">CSE Department</option>
+                <option value="hostel">Hostel</option>
+                <option value="principal">Principal Office</option>
+                <option value="auditorium">Auditorium</option>
+            </select>
+
+            <button class="route-button" onclick="findRoute()">
+                Find Route
+                <button onclick="showGoogleDirections()">
+    Show Direction in Google Maps
+</button>
+<p>Note: Internet connection is required to view directions in Google Maps.</p>
+                <button onclick="clearRoute()">
+    Clear Route
+</button>
+            </button>
+
+            <p id="routeResult"></p>
+        </section>
+
+        <section class="map-card">
+            <h2>Campus Map</h2>
+            <p>Explore the campus locations on the map.</p>
+            <div id="map"></div>
+            <button onclick="showCollegeLocation()">
+    Show College Location
+    <button onclick="resetCampusMap()">
+    Reset Map
+</button>
+</button>
+        </section>
+        <section class="route-card">
+    <h2>Navigation History</h2>
+    <p>Your previous route searches</p>
+
+    <ul id="historyList">
+        <li>No navigation history yet.</li>
+    </ul>
+
+    <button onclick="clearHistory()">
+        Clear History
+    </button>
+</section>
+<section class="facilities">
+    <h2>Explore Campus Facilities</h2>
+    <input
+    type="text"
+    id="facilitySearch"
+    placeholder="Search campus facilities..."
+    onkeyup="searchFacilities()"
+>
+    <p>Find important places in our college.</p>
+
+    <div class="facility-container">
+        <div class="facility-card">
+            <h3>📚 Library</h3>
+            <p>Books and study resources.</p>
+        </div>
+
+        <div class="facility-card">
+            <h3>💻 CSE Department</h3>
+            <p>Computer science classrooms and labs.</p>
+        </div>
+
+        <div class="facility-card">
+            <h3>🏠 Hostel</h3>
+            <p>Student accommodation.</p>
+        </div>
+
+        <div class="facility-card">
+            <h3>🏢 Principal Office</h3>
+            <p>College administration.</p>
+        </div>
+
+        <div class="facility-card">
+            <h3>🎭 Auditorium</h3>
+            <p>College events and programs.</p>
+        </div>
+
+        <div class="facility-card">
+            <h3>🚪 Main Gate</h3>
+            <p>Main entrance of the college.</p>
+        </div>
+    </div>
+</section>
+
+<section class="entrance-section">
+    <h2>College Main Entrance</h2>
+    <div class="entrance-photo">
+    <h2>Government Engineering College, Hassan</h2>
+    <img src="https://tse2.mm.bing.net/th/id/OIP.2mj-JPAdgox3nhYFAeMbzQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+</div>
+    <p>Welcome to Government Engineering College, Hassan.</p>
+</section>
+<!-- Important Campus Buildings -->
+<section class="about-campus">
+    <h2>About Our Campus</h2>
+
+    <p>
+        Government Engineering College, Hassan,
+        provides a learning environment for students
+        with academic facilities and campus resources.
+    </p>
+
+    <p>
+        Our Campus Navigation System helps students
+        locate important buildings and find campus
+        destinations easily.
+    </p>
+</section/>
+
+    </main>
+
+    <footer>
+        <p>Campus Navigation System | Government Engineering College, Hassan</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
