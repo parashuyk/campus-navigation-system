@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="style.css">
+    
 
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -14,16 +15,22 @@
 <body class="home-page">
 
     <nav class="navbar">
-        <h2>Campus Navigator</h2>
         <button onclick="logout()">Logout</button>
     </nav>
+    </body>
 
     <header class="hero">
-        <h1>Explore Your Campus</h1>
-        <h3 id="welcomeStudent"></h3>
-        <p>Government Engineering College, Hassan</p>
-        <p>Find your destination easily with our campus navigation system.</p>
-    </header>
+    <img
+        src="https://tse2.mm.bing.net/th/id/OIP.2mj-JPAdgox3nhYFAeMbzQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt=">
+        alt="GEC Hassan Logo"
+        class="college-logo"
+    >
+
+    <h1>Explore Your Campus</h1>
+    <h3 id="welcomeStudent"></h3>
+    <p>Government Engineering College, Hassan</p>
+    <p>Find your destination easily with our campus navigation system.</p>
+</header>
 
     <main class="dashboard">
 
@@ -36,10 +43,8 @@
                 <option value="">Select Starting Location</option>
                 <option value="main">Main Gate</option>
                 <option value="library">Library</option>
-                <option value="cse">CSE Department</option>
-                <option value="hostel">Hostel</option>
-                <option value="principal">Principal Office</option>
-                <option value="auditorium">Auditorium</option>
+                <option value="boys">boys Hostel</option>
+                <option value="girls">girls hostel</option>
             </select>
 
             <label>Destination</label>
@@ -47,10 +52,8 @@
                 <option value="">Select Destination</option>
                 <option value="main">Main Gate</option>
                 <option value="library">Library</option>
-                <option value="cse">CSE Department</option>
-                <option value="hostel">Hostel</option>
-                <option value="principal">Principal Office</option>
-                <option value="auditorium">Auditorium</option>
+                <option value="boys">boys Hostel</option>
+                <option value="girls">girls hostel</option>
             </select>
 
             <button class="route-button" onclick="findRoute()">
@@ -148,13 +151,19 @@
     <p>
         Government Engineering College, Hassan,
         provides a learning environment for students
-        with academic facilities and campus resources.
+        with academic facilities and campus resources. My college provides a good learning environment, 
+        supportive faculty, and opportunities to improve technical skills.
+         It encourages students to participate in academic activities, projects, and extracurricular events. 
+         Overall, I am happy to be a student here.
     </p>
 
     <p>
         Our Campus Navigation System helps students
         locate important buildings and find campus
-        destinations easily.
+        destinations easily and it is also helpfull for new visitor and college faculty.
+        I feel proud to be a student of my college. 
+        It provides good education, supportive teachers, 
+        and opportunities to learn new skills and develop my career
     </p>
 </section/>
 

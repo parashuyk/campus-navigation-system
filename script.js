@@ -131,10 +131,9 @@ function findRoute() {
     const locations = {
         main: "Main Gate",
         library: "Library",
-        cse: "CSE Department",
-        hostel: "Hostel",
-        principal: "Principal Office",
-        auditorium: "Auditorium"
+        boys:"boys Hostel",
+        girls:"girls Hostel",
+        
     };
 
     if (!locations[start] || !locations[end]) {
@@ -174,10 +173,6 @@ function findRoute() {
 }
 
 
-// ===============================
-// GOOGLE MAPS DIRECTIONS
-// ===============================
-
 function showGoogleDirections() {
 
     const start = document.getElementById("start").value;
@@ -193,25 +188,42 @@ function showGoogleDirections() {
         return;
     }
 
+    // Campus locations
     const locations = {
-        main: "Main Gate, Government Engineering College Hassan",
-        library: "Library, Government Engineering College Hassan",
-        cse: "CSE Department, Government Engineering College Hassan",
-        hostel: "Hostel, Government Engineering College Hassan",
-        principal: "Principal Office, Government Engineering College Hassan",
-        auditorium: "Auditorium, Government Engineering College Hassan"
+
+        main: "Main Gate, Government Engineering College Hassan, Karnataka",
+
+        library: "Library, Government Engineering College Hassan, Karnataka",
+
+        cse: "CSE Department, Government Engineering College Hassan, Karnataka",
+
+        // Exact hostel coordinates
+        boys: "13.0091429, 76.1200884",
+
+        girls: "13.0102014, 76.1192874",
+
+        principal: "Principal Office, Government Engineering College Hassan, Karnataka",
+
+        auditorium: "Auditorium, Government Engineering College Hassan, Karnataka"
     };
 
     const origin = locations[start];
     const destination = locations[end];
 
+    if (!origin || !destination) {
+        alert("Invalid location selected!");
+        return;
+    }
+
+    // Generate Google Maps walking directions
     const url =
         "https://www.google.com/maps/dir/?api=1" +
         "&origin=" + encodeURIComponent(origin) +
         "&destination=" + encodeURIComponent(destination) +
-        "&travelmode=walking&dir_action=navigate";
+        "&travelmode=walking";
 
     window.open(url, "_blank");
+
 }
 
    // ===============================
@@ -395,7 +407,8 @@ function startVoiceNavigation() {
             "library": "library",
             "cse": "cse",
             "cse department": "cse",
-            "hostel": "hostel",
+            "boys hostel":" boys ",
+            "girls hostel":"girls ",
             "principal office": "principal",
             "principal": "principal",
             "auditorium": "auditorium"
@@ -554,3 +567,22 @@ function stopVoiceNavigation() {
 function stopVoiceNavigation() {
     window.speechSynthesis.cancel();
 }
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+    let password = document.querySelector('input[name="password"]').value;
+
+    let confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+
+    if (password.length !== 8) {
+        event.preventDefault();
+        alert("Password must be exactly  8 characters!");
+        return;
+    }
+
+    if (password!== confirmPassword) {
+        event.preventDefault();
+        alert("Passwords do not match!");
+        return;
+    }
+
+});

@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Registration</title>
+    <title>User Registration</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="login-container">
         <h1>Campus Navigation System</h1>
-        <h2>Student Registration</h2>
+        <h2>User Registration</h2>
 
         <form id="registerForm">
             <input type="text" name="name" placeholder="Enter Full Name" required>
 
 <input type="email" name="email" placeholder="Enter Email" required>
 
-<input type="password" name="password" placeholder="Create Password" required>
+<input type="password" name="password"
+placeholder="Create Password"
+minlength="8" maxlength="8"
+pattern=".{8}" please enter at least 8 character>
 
-<input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+<input type="password" name="confirmPassword"
+placeholder="Confirm Password"
+minlength="8" maxlength="8"
+pattern=".{8}" required>
 
             <button type="submit">Register</button>
         </form>
